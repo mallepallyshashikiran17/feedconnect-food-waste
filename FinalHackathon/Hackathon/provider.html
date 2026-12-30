@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeedConnect | Food Provider Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #1e9e47;
+      --dark-green: #0d7d2d;
+      --light-bg: #f4f8f4;
+      --text-dark: #1f2937;
+      --text-light: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-dark);
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: var(--green);
+      color: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .logo span {
+      background: white;
+      color: var(--green);
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      margin-left: 20px;
+      transition: opacity 0.3s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.85;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: white;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--green);
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    form label {
+      display: block;
+      font-weight: 500;
+      margin-top: 15px;
+      color: var(--text-dark);
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease;
+    }
+
+    form input:focus {
+      border-color: var(--green);
+      outline: none;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 24px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: var(--dark-green);
+      transform: translateY(-2px);
+    }
+
+    .message {
+      text-align: center;
+      margin-top: 18px;
+      font-weight: 500;
+    }
+
+    .success {
+      color: var(--green);
+    }
+
+    .error {
+      color: #d93025;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: white;
+      border-top: 1px solid #e0e0e0;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-top: 60px;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 16px 24px;
+        text-align: center;
+      }
+
+      .container {
+        margin: 40px 16px;
+        padding: 30px 20px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 6px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo"><span>F</span>FeedConnect</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <!-- FORM -->
+  <div class="container">
+    <h2>Food Provider Dashboard</h2>
+    <form id="foodForm">
+      <label for="foodName">Food Name</label>
+      <input type="text" id="foodName" placeholder="e.g., Veg Biryani" required />
+
+      <label for="quantity">Quantity (kg / plates)</label>
+      <input type="number" id="quantity" placeholder="e.g., 20" required />
+
+      <label for="location">Pickup Location</label>
+      <input type="text" id="location" placeholder="e.g., NMIMS Hostel Kitchen" required />
+
+      <label for="bestBefore">Best Before (Time)</label>
+      <input type="datetime-local" id="bestBefore" required />
+
+      <label for="contact">Contact Number</label>
+      <input type="tel" id="contact" placeholder="e.g., 9876543210" required />
+
+      <button type="submit">Add Food Listing</button>
+    </form>
+    <p id="message" class="message"></p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 FeedConnect — Food Donation Platform | Built for Hackathons
+  </footer>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+  <!-- FIREBASE CONFIG -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+
+  <!-- FORM LOGIC -->
+  <script>
+    const form = document.getElementById('foodForm');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const foodData = {
+        foodName: document.getElementById('foodName').value,
+        quantity: document.getElementById('quantity').value,
+        location: document.getElementById('location').value,
+        bestBefore: document.getElementById('bestBefore').value,
+        contact: document.getElementById('contact').value,
+        status: "Available",
+        createdAt: new Date().toISOString()
+      };
+
+      db.ref('foodPosts').push(foodData)
+        .then(() => {
+          message.textContent = "✅ Food listed successfully!";
+          message.className = "message success";
+          form.reset();
+          setTimeout(() => (message.textContent = ""), 3000);
+        })
+        .catch((error) => {
+          message.textContent = "❌ Error: " + error.message;
+          message.className = "message error";
+        });
+    });
+  </script>
+</body>
+</html>

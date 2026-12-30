@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Code Editor</title>
+
+  <!-- Internal CSS (Combined) -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #1e90ff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .editor-container {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .editor {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    textarea {
+      height: 200px;
+      padding: 10px;
+      resize: none;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-family: monospace;
+    }
+
+    .output-container {
+      padding: 10px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #ccc;
+      background: white;
+    }
+
+    @media (max-width: 768px) {
+      .editor-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Online Code Editor</h1>
+  </header>
+
+  <div class="editor-container">
+
+    <div class="editor">
+      <label>HTML</label>
+      <textarea placeholder="Write HTML code here..."></textarea>
+    </div>
+
+    <div class="editor">
+      <label>CSS</label>
+      <textarea placeholder="Write CSS code here..."></textarea>
+    </div>
+
+    <div class="editor">
+      <label>JavaScript</label>
+      <textarea placeholder="Write JavaScript code here..."></textarea>
+    </div>
+
+  </div>
+
+  <div class="output-container">
+    <h3>Live Preview</h3>
+    <iframe></iframe>
+  </div>
+
+</body>
+</html>

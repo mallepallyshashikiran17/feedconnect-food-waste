@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FeedConnect | Food Waste Management</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #34A853;
+      --dark-green: #1e7a36;
+      --light-gray: #f3f4f6;
+      --light-bg: #f7fdf8;
+      --text-dark: #1f2937;
+      --text-light: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .logo span {
+      background: var(--green);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-right: 8px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .login-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background: var(--dark-green);
+      transform: translateY(-2px);
+    }
+
+    /* HERO SECTION */
+    .main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .hero {
+      max-width: 900px;
+      width: 100%;
+      background: var(--light-bg);
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      padding: 70px 40px 60px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--text-light);
+      max-width: 640px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.25s;
+      min-width: 160px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--dark-green);
+      border-color: var(--dark-green);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 10px;
+      background: var(--light-gray);
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .btn {
+        min-width: 140px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo"><span>F</span>FeedConnect</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <main class="main">
+    <div class="hero">
+      <h1>Turning <span>Food Waste</span> into Hope</h1>
+      <p>
+        FeedConnect is a real-time platform that connects hostels, restaurants, and campuses 
+        with nearby NGOs to donate surplus food efficiently and ensure that no meal goes to waste.
+      </p>
+
+      <div class="buttons">
+        <button class="btn btn-primary" onclick="window.location.href='provider.html'">Food Provider</button>
+        <button class="btn" onclick="window.location.href='ngo.html'">NGO Dashboard</button>
+        <button class="btn" onclick="window.location.href='admin.html'">Admin Dashboard</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 FeedConnect — Built for Hackathons | Powered by HTML, CSS, JS & Firebase
+  </footer>
+
+</body>
+</html>

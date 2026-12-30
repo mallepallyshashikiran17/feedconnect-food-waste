@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard - FeedConnect</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f8f4;
+        }
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            background: #1e9e47;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            box-sizing: border-box;
+        }
+        .sidebar h2 { margin-bottom: 20px; font-size: 20px; }
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            margin: 6px 0;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+        .sidebar a:hover { background: #0d7d2d; }
+
+        /* Content area */
+        .content {
+            margin-left: 260px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Overview cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            width: 240px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+        .card h3 { margin: 0 0 8px 0; color: #198f3a; font-size: 16px; }
+        .card p { margin: 0; font-size: 20px; font-weight: 600; color:#333; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 8px;
+            border-collapse: collapse;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        th {
+            background: #1e9e47;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* NGO cards */
+        .header {
+            background: #4CAF50;
+            padding: 14px;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            border-radius: 6px;
+        }
+        .ngo-container { width: 100%; margin-top: 18px; }
+        .ngo-card {
+            background: white;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .ngo-card h3 { margin: 0 0 6px 0; font-size: 16px; }
+        .ngo-card p { margin: 4px 0; color:#555; }
+        .ngo-card button {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #1e9e47;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .ngo-card button:hover { opacity: 0.95; }
+
+        /* Analytics mini-cards and progress */
+        .analytic-row { display:flex; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+        .analytic-card {
+            background: white;
+            width: 260px;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .analytic-card h4 { margin: 0 0 8px 0; font-size:15px; }
+        .progress { width:100%; height:10px; background:#eee; border-radius:8px; overflow:hidden; }
+        .progress-bar { height:10px; background:#1e9e47; }
+
+        .mini-bar { display:flex; gap:4px; margin-top:8px; }
+        .mini-bar div { width:10px; background:#1e9e47; border-radius:3px; }
+
+        /* Charts area */
+        .charts { display:flex; gap:24px; flex-wrap:wrap; margin-bottom:16px; }
+        .chart-box { background:white; padding:12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+
+        /* Responsive */
+        @media (max-width:900px) {
+            .content { margin-left: 20px; padding: 12px; }
+            .sidebar { position: relative; width:100%; height:auto; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a onclick="showSection('overview')">Overview</a>
+    <a onclick="showSection('providers')">Food Providers</a>
+    <a onclick="showSection('ngos')">NGOs</a>
+    <a onclick="showSection('donations')">Donations</a>
+    <a onclick="showSection('analytics')">Analytics</a>
+</div>
+
+<!-- ================== OVERVIEW ================== -->
+<div id="overview" class="content">
+    <h1>Admin Dashboard</h1>
+    <div class="cards" style="margin-top:12px;">
+        <div class="card"><h3>Total Food Providers</h3><p>124</p></div>
+        <div class="card"><h3>Total NGOs</h3><p>89</p></div>
+        <div class="card"><h3>Food Saved (kg)</h3><p>4,520</p></div>
+        <div class="card"><h3>Total Donations</h3><p>780</p></div>
+        <div class="card"><h3>Active Pickups</h3><p>14</p></div>
+        <div class="card"><h3>Pending Verifications</h3><p>6</p></div>
+    </div>
+</div>
+
+<!-- ================== FOOD PROVIDERS ================== -->
+<div id="providers" class="content" style="display:none;">
+    <h1>Food Providers in Hyderabad</h1>
+    <table style="margin-top:12px;">
+        <tr><th>Provider Name</th><th>Location</th><th>Contact</th><th>Food Type</th><th>Status</th></tr>
+        <tr><td>Annapurna Tiffin Center</td><td>Ameerpet</td><td>+91 9876543210</td><td>Breakfast</td><td>Active</td></tr>
+        <tr><td>Sai Balaji Mess</td><td>Kukatpally</td><td>+91 9123456780</td><td>Lunch Meals</td><td>Active</td></tr>
+        <tr><td>Green Leaf Restaurant</td><td>Gachibowli</td><td>+91 9988776655</td><td>Veg & Non-Veg</td><td>Pending</td></tr>
+        <tr><td>Swathi Hotel</td><td>Madhapur</td><td>+91 9000012345</td><td>Biryani</td><td>Active</td></tr>
+        <tr><td>Karachi Bakery & Foods</td><td>Banjara Hills</td><td>+91 9555667788</td><td>Snacks & Bakery</td><td>Inactive</td></tr>
+    </table>
+</div>
+
+<!-- ================== NGOS ================== -->
+<div id="ngos" class="content" style="display:none;">
+    <div class="header">NGOs in Hyderabad</div>
+    <div class="ngo-container">
+        <!-- (20 NGO CARDS – unchanged) -->
+        <div class="ngo-card"><h3>1. Akshaya Patra Foundation</h3><p>Kukatpally</p><p>Food for children</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>2. Helping Hand Foundation</h3><p>Tolichowki</p><p>Healthcare & relief</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>3. Robin Hood Army</h3><p>Gachibowli</p><p>Surplus food rescue</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>4. Feed The Need Foundation</h3><p>Banjara Hills</p><p>Food distribution</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>5. Sankalp Foundation</h3><p>Ameerpet</p><p>Education & food support</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>6. Humanity First Foundation</h3><p>Mehdipatnam</p><p>Relief work</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>7. Seva Bharathi</h3><p>RTC X Roads</p><p>Health, education</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>8. SEED (Society for Education & Economic Development)</h3><p>Malakpet</p><p>Women empowerment</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>9. Grace Cancer Foundation</h3><p>Khairatabad</p><p>Health awareness</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>10. Blue Cross of Hyderabad</h3><p>Jubilee Hills</p><p>Animal rescue</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>11. Sphoorti Foundation</h3><p>ECIL</p><p>Children welfare</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>12. Save The Child Foundation</h3><p>Madhapur</p><p>Kids education & food</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>13. Goodwill India Foundation</h3><p>Begumpet</p><p>Food & shelter</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>14. Ashray Akruti</h3><p>Srinagar Colony</p><p>Hearing impaired support</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>15. Desire Society</h3><p>Kondapur</p><p>HIV+ children care</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>16. Cherish Foundation</h3><p>Vanasthalipuram</p><p>Orphan care</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>17. Bala Vikasa</h3><p>Tarnaka</p><p>Rural empowerment</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>18. Youth For Seva</h3><p>Himayatnagar</p><p>Volunteering & food drives</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>19. United Way Hyderabad</h3><p>Banjara Hills</p><p>Community development</p><button>Contact</button></div>
+        <div class="ngo-card"><h3>20. Nirmaan Organisation</h3><p>Gachibowli</p><p>Education & livelihood</p><button>Contact</button></div>
+    </div>
+</div>
+
+<!-- ================== DONATIONS ================== -->
+<div id="donations" class="content" style="display:none;">
+    <h1>Donations</h1>
+    <table style="margin-top:12px;">
+        <tr><th>Donor</th><th>Amount (₹)</th><th>Date</th><th>Status</th></tr>
+        <tr><td>Ravi Kumar</td><td>1500</td><td>02 Jan 2025</td><td>Completed</td></tr>
+        <tr><td>Anjali Sharma</td><td>800</td><td>15 Jan 2025</td><td>Pending</td></tr>
+        <tr><td>Green Valley Foods</td><td>2500</td><td>21 Jan 2025</td><td>Completed</td></tr>
+        <tr><td>Hyderabad Bakers</td><td>1100</td><td>05 Feb 2025</td><td>Completed</td></tr>
+    </table>
+</div>
+
+<!-- ================== ANALYTICS ================== -->
+<div id="analytics" class="content" style="display:none;">
+    <h1>Analytics Dashboard</h1>
+
+    <!-- analytic mini-cards -->
+    <div class="analytic-row" style="margin-top:12px;">
+        <div class="analytic-card">
+            <h4>Total Donations</h4>
+            <p style="font-size:20px;margin:8px 0 0 0;font-weight:700;">780</p>
+        </div>
+
+        <div class="analytic-card">
+            <h4>Food Saved (kg)</h4>
+            <p style="font-size:20px;margin:8px 0 0 0;font-weight:700;">4,520</p>
+        </div>
+
+        <div class="analytic-card">
+            <h4>Active Pickups</h4>
+            <p style="font-size:20px;margin:8px 0 0 0;font-weight:700;">14</p>
+        </div>
+
+        <div class="analytic-card">
+            <h4>Registered NGOs</h4>
+            <p style="font-size:20px;margin:8px 0 0 0;font-weight:700;">20</p>
+        </div>
+    </div>
+
+    <!-- progress mini graphics -->
+    <div class="analytic-row">
+        <div class="analytic-card">
+            <h4>Weekly Growth</h4>
+            <div class="progress"><div class="progress-bar" style="width:70%"></div></div>
+            <div class="mini-bar"><div style="height:20px"></div><div style="height:28px"></div><div style="height:24px"></div><div style="height:35px"></div><div style="height:30px"></div></div>
+        </div>
+
+        <div class="analytic-card">
+            <h4>Pickup Success Rate</h4>
+            <div class="progress"><div class="progress-bar" style="width:82%"></div></div>
+        </div>
+
+        <div class="analytic-card">
+            <h4>Active Users</h4>
+            <div class="progress"><div class="progress-bar" style="width:60%"></div></div>
+        </div>
+    </div>
+
+    <!-- charts -->
+    <h2 style="margin-top:18px;">Charts</h2>
+    <div class="charts" style="margin-top:8px;">
+        <div class="chart-box" style="width:420px;">
+            <canvas id="foodSavedChart" width="400" height="260"></canvas>
+        </div>
+
+        <div class="chart-box" style="width:420px;">
+            <canvas id="pickupChart" width="400" height="260"></canvas>
+        </div>
+    </div>
+
+    <!-- Monthly summary Jan -> Nov -->
+    <h2>Monthly Summary (January – November)</h2>
+    <table style="margin-top:12px;">
+        <tr><th>Month</th><th>Food Saved (kg)</th><th>Donations</th><th>Active Pickups</th></tr>
+        <tr><td>January</td><td>542</td><td>65</td><td>12</td></tr>
+        <tr><td>February</td><td>480</td><td>58</td><td>10</td></tr>
+        <tr><td>March</td><td>610</td><td>72</td><td>18</td></tr>
+        <tr><td>April</td><td>580</td><td>68</td><td>15</td></tr>
+        <tr><td>May</td><td>640</td><td>75</td><td>20</td></tr>
+        <tr><td>June</td><td>700</td><td>82</td><td>22</td></tr>
+        <tr><td>July</td><td>720</td><td>88</td><td>25</td></tr>
+        <tr><td>August</td><td>690</td><td>80</td><td>21</td></tr>
+        <tr><td>September</td><td>750</td><td>92</td><td>24</td></tr>
+        <tr><td>October</td><td>770</td><td>95</td><td>26</td></tr>
+        <tr><td>November</td><td>810</td><td>102</td><td>28</td></tr>
+    </table>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    function showSection(id) {
+        const sections = ['overview','providers','ngos','donations','analytics'];
+        sections.forEach(s => document.getElementById(s).style.display = 'none');
+        document.getElementById(id).style.display = 'block';
+    }
+
+    showSection('overview');
+
+    // Bar Chart
+    const foodSavedCtx = document.getElementById('foodSavedChart').getContext('2d');
+    new Chart(foodSavedCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+            datasets: [{
+                label: 'Food Saved (kg)',
+                data: [120,150,180,200,170,220,190],
+                backgroundColor: '#1e9e47'
+            }]
+        }
+    });
+
+    // Doughnut Chart
+    const pickupCtx = document.getElementById('pickupChart').getContext('2d');
+    new Chart(pickupCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Completed','In Progress','Pending'],
+            datasets: [{
+                data: [45,14,6],
+                backgroundColor: ['#4CAF50','#ffbc00','#e74c3c']
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
